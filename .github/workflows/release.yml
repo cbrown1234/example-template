@@ -40,7 +40,11 @@ jobs:
         run: git reset --hard ${{ github.sha }}
 
       - name: Install uv
+<<<<<<< before updating
         uses: astral-sh/setup-uv@v10.3.3
+=======
+        uses: astral-sh/setup-uv@v10.4.2
+>>>>>>> after updating
         with:
           version: ${{ env.UV_VERSION }}
 
