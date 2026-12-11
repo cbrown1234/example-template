@@ -37,7 +37,7 @@ task release
 
 ### CI setup
 
-The release workflow uses the built-in `GITHUB_TOKEN`. If your default branch restricts pushes via [branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-a-branch-protection-rule/about-branch-protection-rules), use a [Personal Access Token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) stored as a repository secret named `GH_TOKEN` instead.
+The release workflow pushes the release commit and tag with the built-in `GITHUB_TOKEN`. That push fails if a [ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) or [branch protection rule](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-a-branch-protection-rule/about-branch-protection-rules) blocks it, for example by requiring pull requests, status checks or signed commits on the default branch, or by restricting `v*` tags. `GITHUB_TOKEN` can't be given a bypass. Its pushes also don't start other workflows, such as one triggered by the new tag. If you need either, rerun `copier update -d release_auth=github_app` (or `pat`) to push with a token that can.
 
 ## GitHub Actions lockfile
 
@@ -51,11 +51,9 @@ gh actions-lock
 git add .github/workflows/
 ```
 
-`gh actions-lock` also rewrites digest-pinned refs in `uses:` to tags (e.g. `@<sha> # v7.0.1` to `@v7.0.1`), moving the commit into `actions.lock`, so commit the workflow changes along with it.
+`gh actions-lock` keeps tag refs in `uses:` and records each tag's commit in `actions.lock`. It rewrites digest-pinned refs to tags (e.g. `@<sha> # v7.0.1` to `@v7.0.1`), so commit the workflow changes along with it.
 
-The template ships digest-pinned refs, so `copier update` conflicts on any `uses:` line the template changes. Keep the tag form, take the template's version, then rerun `gh actions-lock`.
-
-Untested: enabling the [*Require actions to be pinned to a full-length commit SHA*](https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/) policy for the repository may avoid these conflicts, as Renovate's docs say `gh actions-lock` then leaves digest refs in place.
+The template ships the same tag refs, so `copier update` applies its action updates without conflicts. Rerun `gh actions-lock` after an update that changes a `uses:` line, or the `Verify lockfile` workflow fails.
 
 CI pins the extension with `GH_ACTIONS_LOCK_VERSION` in `verify-lockfile.yml`, which Renovate keeps up to date via the `customManagers:githubActionsVersions` preset.
 
