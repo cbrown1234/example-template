@@ -18,7 +18,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       # renovate: datasource=github-releases depName=github/gh-actions-lock
+<<<<<<< before updating
       GH_ACTIONS_LOCK_VERSION: v0.4.1
+=======
+      GH_ACTIONS_LOCK_VERSION: v0.5.1
+>>>>>>> after updating
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
