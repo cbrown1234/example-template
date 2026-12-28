@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.1.14 (2026-12-28)
+
+### Bug Fixes
+
+- **deps**: Update dependency copier to v9.19.3
+  ([#220](https://github.com/cbrown1234/example-template/pull/220),
+  [`31d44af`](https://github.com/cbrown1234/example-template/commit/31d44afe6c9dead1eb42692a0388efc4ad365033))
+
+
 ## v0.1.13 (2026-12-23)
 
 ### Bug Fixes
